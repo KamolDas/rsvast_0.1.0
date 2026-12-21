@@ -1,0 +1,56 @@
+---
+title: "Introduction to rsvast"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introduction to rsvast}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+`rsvast` puts antimicrobial susceptibility results for different drugs on one
+scale: the base-2 logarithm of the MIC divided by the susceptible breakpoint.
+Values below zero are under the breakpoint; values above zero are over it.
+
+The breakpoints shipped with the package are illustrative only and must not
+be used clinically.
+
+## Building blocks
+
+```{r}
+library(rsvast)
+parse_mic(c(">64", "<=0.25", "0.5"))
+canon_label(c("Pip-Tazo", "TMP / SMX"))
+call_mic(c(0.5, 4, 16), s_max = 2, r_min = 8)
+```
+
+## Calls and normalised response
+
+```{r}
+d <- data.frame(MIC = c(1, 16), Zone = c(10, 25), MIC_S_max = 2, MIC_R_min = 8,
+                Zone_S_min = 20, Zone_R_max = 12)
+d <- add_sir_calls(d)
+d <- add_normalised_response(d)
+d[, c("MIC_call", "Zone_call", "SIR_final", "log2_MIC_ratio")]
+```
+
+A test whose MIC and zone disagree is flagged `DISCORDANT` rather than being
+forced into a category.
+
+## The full pipeline
+
+`run_ast_analysis()` runs everything and writes tables, ten figures and
+reproducibility files to a folder you choose:
+
+```r
+res <- run_ast_analysis(
+  bp_file  = rsvast_example("Breakpoint_Table_EXAMPLE.xlsx"),
+  ast_file = rsvast_example("Synthetic_AST_Benchmark.xlsx"),
+  out_dir  = file.path(tempdir(), "ast_out")
+)
+```
+
+It is not run here to keep the vignette fast.

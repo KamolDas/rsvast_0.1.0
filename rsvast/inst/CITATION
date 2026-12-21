@@ -1,0 +1,9 @@
+bibentry("Manual",
+  title  = "rsvast: Breakpoint-Normalised Antimicrobial Susceptibility Analysis",
+  author = person("Kamol", "Das", comment = c(ORCID = "0009-0004-2253-7527")),
+  year   = "2026",
+  note   = paste("R package version", meta$Version),
+  url    = "https://github.com/KamolDas/rsvast",
+  textVersion = paste("Das K (2026). rsvast: Breakpoint-Normalised Antimicrobial",
+                      "Susceptibility Analysis. R package version", meta$Version,
+                      ". https://github.com/KamolDas/rsvast"))

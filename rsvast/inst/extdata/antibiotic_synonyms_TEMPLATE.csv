@@ -1,0 +1,5 @@
+alias,canonical
+# Add one row per abbreviation. Lines starting with # are ignored.
+Merop,Meropenem
+Gent,Gentamicin
+Ceftriax,Ceftriaxone

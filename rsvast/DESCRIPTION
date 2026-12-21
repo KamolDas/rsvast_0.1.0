@@ -1,0 +1,34 @@
+Package: rsvast
+Type: Package
+Title: Breakpoint-Normalised Antimicrobial Susceptibility Analysis
+Version: 0.1.0
+Authors@R: 
+    person("Kamol", "Das", , "kamol.mbio@gmail.com", role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0009-0004-2253-7527"))
+Description: Analyses antimicrobial susceptibility testing (AST) data on a
+    common scale. Minimum inhibitory concentration (MIC) values and zone
+    diameters are matched to a breakpoint table, interpreted as susceptible,
+    intermediate or resistant, and each MIC is converted to the base-2
+    logarithm of the MIC divided by the susceptible breakpoint. Drugs are
+    then ranked within each pathogen using analysis of variance with
+    Duncan's multiple range test and with a mixed-effects model that treats
+    the isolate as a random effect. The package also checks whether drug
+    rankings hold across pathogens, and writes figures, tables, figure
+    legends and reproducibility files.
+License: MIT + file LICENSE
+URL: https://github.com/KamolDas/rsvast
+BugReports: https://github.com/KamolDas/rsvast/issues
+Depends: R (>= 4.1.0)
+Imports: agricolae, dplyr, emmeans, ggplot2, lme4, lmerTest, multcomp,
+        multcompView, patchwork, readxl, stats, stringdist, stringr,
+        svglite, tibble, tidyr, tools, utils, writexl
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1
+NeedsCompilation: no
+Packaged: 2026-12-21 14:39:24 UTC; root
+Author: Kamol Das [aut, cre, cph] (<https://orcid.org/0009-0004-2253-7527>)
+Maintainer: Kamol Das <kamol.mbio@gmail.com>
